@@ -1,0 +1,8 @@
+{
+  "extends": "@tsconfig/node22/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "./src",                        // Where your TypeScript source files live
+    "outDir": "./dist"                         // Where the compiled JavaScript output will go
+  },
+  "include": ["src/**/*"]                      // Tells TypeScript to only compile files inside src
+}
