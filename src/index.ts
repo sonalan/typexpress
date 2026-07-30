@@ -5,12 +5,14 @@ const app: Express = express();
 
 const PORT = process.env.PORT || 8000;
 
-const pet: {
+type Pet = {
     name: string;
     species: string;
     adopted: boolean;
     age: number;
-}= {
+};
+
+const pet: Pet= {
     name: "Buddy",
     species: "Dog",
     adopted: true,
