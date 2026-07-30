@@ -12,15 +12,24 @@ type Pet = {
     age: number;
 };
 
-const pet: Pet= {
-    name: "Buddy",
-    species: "Dog",
-    adopted: true,
-    age: 3
-};
+const pets: Pet[] = [
+    {
+        name: "Buddy",
+        species: "Dog",
+        adopted: true,
+        age: 3
+    },
+    {
+        name: "Whiskers",
+        species: "Cat",
+        adopted: false,
+        age: 2
+    }
+
+];
 
 app.get("/", (req, res): void => {
-    res.send(pet);
+    res.send(pets);
 });
 
 app.listen(PORT, (): void => {
