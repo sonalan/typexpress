@@ -25,7 +25,6 @@ const pets: Pet[] = [
         adopted: false,
         age: 2
     }
-
 ];
 
 app.get("/", (req, res): void => {

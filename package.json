@@ -5,7 +5,7 @@
   "main": "index.ts",
   "scripts": {
     "start": "tsc && node dist/index.js",
-    "dev": "tsc --watch && node dist/index.js"
+    "dev": "tsc --watch"
   },
   "repository": {
     "type": "git",
