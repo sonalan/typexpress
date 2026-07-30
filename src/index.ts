@@ -16,7 +16,7 @@ app.get("/", (req: Request, res: Response): void => {
 });
 
 
-app.use((req: Request, res: Response): void => {
+app.use((req: Request, res: Response<{message: string}>): void => {
     res.status(404).json({ message: "Route not found" });
 });
 
