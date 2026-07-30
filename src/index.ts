@@ -16,6 +16,20 @@ app.get("/", (req: Request, res: Response<Pet[]>): void => {
     res.send(pets);
 });
 
+app.get("/pets/:id", (req: Request<{id: string}>, res: Response<Pet | {message: string}>): void => {
+    const petId = parseInt(req.params.id, 10);
+    const pet = pets.find(p => p.id === petId);
+    
+    if (!pet) {
+        res.status(404).json({ message: "Pet not found" });
+    } else {
+        res.send(pet);
+    }
+});
+
+
+
+
 
 app.use((req: Request, res: Response<{message: string}>): void => {
     res.status(404).json({ message: "Route not found" });
