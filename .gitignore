@@ -1,0 +1,75 @@
+# =========================================================================
+# Dependencies
+# =========================================================================
+node_modules/
+jspm_packages/
+web_modules/
+
+# =========================================================================
+# TypeScript & Build Output
+# =========================================================================
+# Ignore compiled JavaScript output directory (commonly dist or build)
+dist/
+build/
+out/
+
+# Ignore TypeScript build info cache (generated when incremental is true)
+*.tsbuildinfo
+
+# =========================================================================
+# Environment Variables & Secrets
+# =========================================================================
+# NEVER commit your actual .env files containing API keys or passwords
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Do NOT ignore .env.example (it serves as a safe template for other developers)
+!.env.example
+
+# =========================================================================
+# Logs & Runtime Data
+# =========================================================================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# =========================================================================
+# IDEs and Editors
+# =========================================================================
+# Visual Studio Code
+.vscode/
+!.vscode/extensions.json
+*.code-workspace
+
+# WebStorm / IntelliJ
+.idea/
+
+# Testing framework coverage outputs
+coverage/
+.nyc_output/
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# =========================================================================
+# Operating System Files
+# =========================================================================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
