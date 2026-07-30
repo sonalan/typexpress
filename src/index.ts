@@ -3,6 +3,7 @@ import type {Express, Request, Response} from "express";
 import cors from "cors";
 
 import { pets } from "./data/pets";
+import type { Pet } from "./data/pets";
 
 
 
@@ -11,7 +12,7 @@ const app: Express = express();
 
 app.use(cors())
 
-app.get("/", (req: Request, res: Response): void => {
+app.get("/", (req: Request, res: Response<Pet[]>): void => {
     res.send(pets);
 });
 
