@@ -1,0 +1,25 @@
+{
+  "name": "typexpress",
+  "version": "1.0.0",
+  "description": "A sample Express API project with Typescript",
+  "main": "index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sonalan/typexpress.git"
+  },
+  "keywords": [
+    "typescript",
+    "express",
+    "api",
+    "types"
+  ],
+  "author": "sonalan",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sonalan/typexpress/issues"
+  },
+  "homepage": "https://github.com/sonalan/typexpress#readme"
+}
