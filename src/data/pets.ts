@@ -46,5 +46,35 @@ export const pets: Pet[] = [
             micochipId: null
         },
         photo: "/images/whiskers.jpg"
+    },
+    {
+        id: 3,
+        name: "Nemo",
+        species: "Fish",
+        breed: "Clownfish",
+        age: 1,
+        adopted: false,
+        intakeDate: new Date("2023-03-01"),
+        medicalRecords: {
+            vaccinations: [],
+            weightKg: 0.1,
+            micochipId: null
+        },
+        photo: "/images/nemo.jpg"
+    },
+    {
+        id: 4,
+        name: "Daisy",
+        species: "Dog",
+        breed: "Beagle",
+        age: 2,
+        adopted: false,
+        intakeDate: new Date("2023-04-01"),
+        medicalRecords: {
+            vaccinations: ["Rabies"],
+            weightKg: 10,
+            micochipId: null
+        },
+        photo: "/images/daisy.jpg"
     }
 ];
