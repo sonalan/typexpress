@@ -16,7 +16,12 @@ app.get("/", (req: Request, res: Response<{message: string}>): void => {
     res.json({ message: "Welcome to the Pet Adoption API" });
 });
 
-app.get("/pets", (req: Request<{},unknown,{}, { species?: string; adopted?: string }>, res: Response<Pet[]>): void => {
+type PetQueryParams = {
+    species?: string;
+    adopted?: string;
+};
+
+app.get("/pets", (req: Request<{},unknown,{}, PetQueryParams>, res: Response<Pet[]>): void => {
     const { species, adopted } = req.query;
 
     let filteredPets: Pet[] = pets;
