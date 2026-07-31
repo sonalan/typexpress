@@ -48,3 +48,5 @@ petRouter.get("/:id", (req: Request<{id: string}>, res: Response<Pet | {message:
         res.send(pet);
     }
 });
+
+export default petRouter;
