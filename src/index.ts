@@ -19,10 +19,12 @@ app.get("/", (req: Request, res: Response<{message: string}>): void => {
 type PetQueryParams = {
     species?: string;
     adopted?: "true" | "false";
+    minAge?: string;
+    maxAge?: string;
 };
 
 app.get("/pets", (req: Request<{},unknown,{}, PetQueryParams>, res: Response<Pet[]>): void => {
-    const { species, adopted } = req.query;
+    const { species, adopted, minAge, maxAge } = req.query;
 
     let filteredPets: Pet[] = pets;
 
@@ -32,6 +34,14 @@ app.get("/pets", (req: Request<{},unknown,{}, PetQueryParams>, res: Response<Pet
 
     if (adopted) {
         filteredPets = filteredPets.filter((pet: Pet): boolean => pet.adopted === JSON.parse(adopted));
+    }
+
+    if (minAge) {
+        filteredPets = filteredPets.filter((pet: Pet): boolean => pet.age >= parseInt(minAge, 10));
+    }
+
+    if (maxAge) {
+        filteredPets = filteredPets.filter((pet: Pet): boolean => pet.age <= parseInt(maxAge, 10));
     }
 
     res.send(filteredPets);
