@@ -76,5 +76,51 @@ export const pets: Pet[] = [
             micochipId: null
         },
         photo: "/images/daisy.jpg"
+    },
+    {
+        id: 5,
+        name: "Luna",
+        species: "Cat",
+        breed: "Siamese",
+        age: 10,
+        adopted: false,
+        intakeDate: new Date("2023-05-01"),
+        medicalRecords: {
+            vaccinations: ["Rabies"],
+            weightKg: 4,
+            micochipId: null
+        },
+        photo: "/images/luna.jpg"
+    },
+    {
+        id: 6,
+        name: "Charlie",
+        species: "Dog",
+        breed: "Labrador Retriever",
+        age: 7,
+        adopted: true,
+        intakeDate: new Date("2023-06-01"),
+        adoptionDate: new Date("2023-07-01"),
+        medicalRecords: {
+            vaccinations: ["Rabies", "Distemper"],
+            weightKg: 35,
+            micochipId: "CHIP-456"
+        },
+        photo: "/images/charlie.jpg"
+    },
+    {
+        id: 7,
+        name: "Mittens",
+        species: "Cat",
+        breed: "Persian",
+        age: 9,
+        adopted: false,
+        intakeDate: new Date("2023-07-01"),
+        medicalRecords: {
+            vaccinations: ["Rabies"],
+            weightKg: 6,
+            micochipId: null
+        },
+        photo: "/images/mittens.jpg"
     }
 ];
