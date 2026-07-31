@@ -18,7 +18,7 @@ app.get("/", (req: Request, res: Response<{message: string}>): void => {
 
 type PetQueryParams = {
     species?: string;
-    adopted?: string;
+    adopted?: "true" | "false";
 };
 
 app.get("/pets", (req: Request<{},unknown,{}, PetQueryParams>, res: Response<Pet[]>): void => {
@@ -31,9 +31,7 @@ app.get("/pets", (req: Request<{},unknown,{}, PetQueryParams>, res: Response<Pet
     }
 
     if (adopted) {
-        const adoptedStatus: boolean = adopted.toLowerCase() === "true" ? true : false;
-        console.log(`Filtering pets by adopted status: ${adoptedStatus}`);
-        filteredPets = filteredPets.filter((pet: Pet): boolean => pet.adopted === adoptedStatus);
+        filteredPets = filteredPets.filter((pet: Pet): boolean => pet.adopted === JSON.parse(adopted));
     }
 
     res.send(filteredPets);
