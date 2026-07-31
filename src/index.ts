@@ -17,14 +17,20 @@ app.get("/", (req: Request, res: Response<{message: string}>): void => {
 });
 
 app.get("/pets", (req: Request, res: Response<Pet[]>): void => {
-    const { species } = req.query;
+    const { species, adopted } = req.query;
 
     let filteredPets: Pet[] = pets;
 
     if (species) {
         filteredPets = filteredPets.filter((pet: Pet): boolean => pet.species.toLowerCase() === (species as string).toLowerCase());
     }
-    
+
+    if (adopted && typeof adopted === "string") {
+        const adoptedStatus: boolean = adopted.toLowerCase() === "true" ? true : false;
+        console.log(`Filtering pets by adopted status: ${adoptedStatus}`);
+        filteredPets = filteredPets.filter((pet: Pet): boolean => pet.adopted === adoptedStatus);
+    }
+
     res.send(filteredPets);
 });
 
