@@ -17,7 +17,15 @@ app.get("/", (req: Request, res: Response<{message: string}>): void => {
 });
 
 app.get("/pets", (req: Request, res: Response<Pet[]>): void => {
-    res.send(pets);
+    const { species } = req.query;
+
+    let filteredPets: Pet[] = pets;
+
+    if (species) {
+        filteredPets = filteredPets.filter((pet: Pet): boolean => pet.species.toLowerCase() === (species as string).toLowerCase());
+    }
+    
+    res.send(filteredPets);
 });
 
 app.get("/pets/:id", (req: Request<{id: string}>, res: Response<Pet | {message: string}>): void => {
