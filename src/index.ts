@@ -12,7 +12,11 @@ const app: Express = express();
 
 app.use(cors())
 
-app.get("/", (req: Request, res: Response<Pet[]>): void => {
+app.get("/", (req: Request, res: Response<{message: string}>): void => {
+    res.json({ message: "Welcome to the Pet Adoption API" });
+});
+
+app.get("/pets", (req: Request, res: Response<Pet[]>): void => {
     res.send(pets);
 });
 
