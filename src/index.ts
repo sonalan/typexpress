@@ -18,7 +18,7 @@ app.get("/", (req: Request, res: Response<Pet[]>): void => {
 
 app.get("/pets/:id", (req: Request<{id: string}>, res: Response<Pet | {message: string}>): void => {
     const petId = parseInt(req.params.id, 10);
-    const pet = pets.find(p => p.id === petId);
+    const pet: Pet | undefined = pets.find((pet:Pet): boolean => pet.id === petId);
     
     if (!pet) {
         res.status(404).json({ message: "Pet not found" });
