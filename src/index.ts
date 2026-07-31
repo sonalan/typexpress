@@ -16,7 +16,7 @@ app.get("/", (req: Request, res: Response<{message: string}>): void => {
     res.json({ message: "Welcome to the Pet Adoption API" });
 });
 
-app.get("/pets", (req: Request, res: Response<Pet[]>): void => {
+app.get("/pets", (req: Request<{},unknown,{}, { species?: string; adopted?: string }>, res: Response<Pet[]>): void => {
     const { species, adopted } = req.query;
 
     let filteredPets: Pet[] = pets;
@@ -25,7 +25,7 @@ app.get("/pets", (req: Request, res: Response<Pet[]>): void => {
         filteredPets = filteredPets.filter((pet: Pet): boolean => pet.species.toLowerCase() === (species as string).toLowerCase());
     }
 
-    if (adopted && typeof adopted === "string") {
+    if (adopted) {
         const adoptedStatus: boolean = adopted.toLowerCase() === "true" ? true : false;
         console.log(`Filtering pets by adopted status: ${adoptedStatus}`);
         filteredPets = filteredPets.filter((pet: Pet): boolean => pet.adopted === adoptedStatus);
